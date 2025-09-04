@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student QR Scanner</title>
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+<body>
+  <h1>Shishu Bharati Attendance Scanner</h1>
+  <div id="reader" width="600px"></div>
+
+  <script>
+    function onScanSuccess(decodedText, decodedResult) {
+      console.log(`Code matched = ${decodedText}`, decodedResult);
+      alert("Scanned: " + decodedText);
+    }
+
+    function onScanFailure(error) {
+      console.warn(`QR error: ${error}`);
+    }
+
+    let html5QrCode = new Html5Qrcode("reader");
+    Html5Qrcode.getCameras().then(devices => {
+      if (devices && devices.length) {
+        let cameraId = devices[0].id;
+        html5QrCode.start(
+          cameraId,
+          {
+            fps: 10,
+            qrbox: 250
+          },
+          onScanSuccess,
+          onScanFailure
+        ).catch(err => {
+          console.error("Camera start error: ", err);
+        });
+      }
+    }).catch(err => {
+      console.error("Camera access error: ", err);
+    });
+  </script>
+</body>
+</html>
